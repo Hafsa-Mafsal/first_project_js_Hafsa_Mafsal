@@ -13,7 +13,7 @@ while (true) {
         login();
 
     } else if (choice === "3") {
-        console.log("Change password");
+        changePassword();
 
     } else if (choice === "exit") {
         continue;
@@ -127,7 +127,6 @@ function signUp() {
 }
 
 
-
 function login() {
     let email, password, currentUser;
 
@@ -156,14 +155,70 @@ function login() {
             alert("Incorrect password");
             continue;
         }
-
         break;
     }
-
     alert("Welcome " + currentUser.name);
 
     bankServices(currentUser);
 }
+
+
+function changePassword() {
+
+    let email, currentUser, newPassword, confirmation;
+
+
+    while (true) {
+        email = prompt("Enter your existing email:");
+        email = email.trim().toLowerCase();
+
+        currentUser = users.find(user => user.email === email);
+
+        if (currentUser === undefined) {
+            alert("Email not found");
+            continue;
+        }
+
+        break;
+    }
+
+
+    while (true) {
+        newPassword = prompt("Enter your new password:");
+
+        newPassword = newPassword.trim();
+
+        if (/\s/.test(newPassword)) {
+            alert("Password must not contain spaces");
+            continue;
+        }
+
+        if (newPassword.length < 7) {
+            alert("Password must contain at least 7 characters");
+            continue;
+        }
+
+        if (!/[@#\-+*\/]/.test(newPassword)) {
+            alert("Password must contain a special character");
+            continue;
+        }
+
+        break;
+    }
+
+
+    confirmation = prompt("Confirm your new password:");
+
+    if (confirmation !== newPassword) {
+        alert("Passwords do not match. You are blocked!");
+        return;
+    }
+
+    currentUser.password = newPassword;
+
+    alert("Password changed successfully!");
+}
+
 
 
 
