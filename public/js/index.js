@@ -68,6 +68,29 @@ function signUp() {
         } break;
     }
 
+    while (true) {
+        email = prompt("Entre votre email:")
+        email = email.trim().toLowerCase();
+
+        if (/\s/.test(email)) {
+            alert("Email must not contain spaces");
+
+        } else if (email.length < 10) {
+            alert("Email must contain at least 10 characters");
+
+        } else if (email.split("@").length !== 2) {
+            alert("Email must contain exactly one @");
+
+        } else if (dataBase.some(user => user.email === email)) {
+            alert("Email already exists");
+
+        } else {
+            break;  
+        }
+    }
+
+
+
 }
 
 
