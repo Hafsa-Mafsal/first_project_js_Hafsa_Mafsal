@@ -86,6 +86,29 @@ function signUp() {
             break;
         }
     }
+    
+    while (true) {
+        password = prompt("Enter your password:");
+
+        if (password === "exit" || password === null) {
+            return;
+        }
+
+        password = password.trim();
+
+        if (/\s/.test(password)) {
+            alert("Password must not contain spaces");
+
+        } else if (password.length < 7) {
+            alert("Password must contain at least 7 characters");
+
+        } else if (!/[@#\-+*\/]/.test(password)) {
+            alert("Password must contain a special character");
+
+        } else {
+            break;
+        }
+    }
 
 
     let user = {
