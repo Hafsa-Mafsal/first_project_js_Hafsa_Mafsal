@@ -241,7 +241,6 @@ function changePassword() {
 }
 
 
-
 function bankServices(user) {
 
     while (true) {
@@ -297,6 +296,13 @@ function bankServices(user) {
     }
 }
 
+
+function withdraw(user) {
+    while (true) {
+        let amount=prompt("Entre votre amount to withdraw:")
+        
+    }
+}
 
 
 
