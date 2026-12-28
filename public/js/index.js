@@ -90,7 +90,17 @@ function signUp() {
     }
 
 
+    let user = {
+        name: name,
+        email: email,
+        age: age,
+        password: password
+    };
+        dataBase.push(user);
 
+    alert("Account created successfully!");
+
+    console.log(dataBase);
 }
 
 
