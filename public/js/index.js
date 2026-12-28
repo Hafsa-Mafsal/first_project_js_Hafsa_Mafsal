@@ -26,7 +26,7 @@ while (true) {
 
 function signUp() {
     let dataBase = [];
-    let name, email, age, password, password_confirme;
+    let name, email, age, password, password_confirme, balance;
     while (true) {
         name = prompt("Entre votre nom et prenom:");
 
@@ -111,6 +111,26 @@ function signUp() {
         return;
     }
 
+    while (true) {
+        balance = prompt("Enter your initial balance in DH:");
+
+        if (balance === "exit" || balance === null) {
+            return;
+        }
+
+        if (balance.trim() === "" ||
+            !Number.isFinite(Number(balance)) ||
+            Number(balance) < 0) {
+
+            alert("Invalid balance");
+            continue;
+        }
+
+        balance = Number(balance);
+
+        break;
+    }
+
     let user = {
         name: name,
         email: email,
@@ -142,7 +162,8 @@ function login() {
             continue;
         }
 
-        break;}
+        break;
+    }
 
     while (true) {
         password = prompt("Enter your password:");
@@ -157,7 +178,7 @@ function login() {
         }
         break;
     }
-    alert("Welcome " + currentUser.name);
+    alert("Mrhba biiiiiiiiiiik a " + currentUser.name);
 
     bankServices(currentUser);
 }
@@ -218,6 +239,9 @@ function changePassword() {
 
     alert("Password changed successfully!");
 }
+
+
+
 
 
 
