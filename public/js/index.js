@@ -242,7 +242,60 @@ function changePassword() {
 
 
 
+function bankServices(user) {
 
+    while (true) {
+
+        let choice = prompt(
+            "Welcome " + user.name + "\n" +
+            "Your balance: " + user.balance + " DH\n\n" +
+
+            "1 - Logout\n" +
+            "2 - Withdraw Money\n" +
+            "3 - Deposit Money\n" +
+            "4 - Take a Loan\n" +
+            "5 - Invest\n" +
+            "6 - History\n\n" +
+
+            "Enter your choice:"
+        );
+
+        if (choice === "exit" || choice === null) {
+            return;
+        }
+
+        if (choice === "1") {
+
+            alert("Logout successful");
+            return;
+
+        } else if (choice === "2") {
+
+            withdraw(user);
+
+        } else if (choice === "3") {
+
+            deposit(user);
+
+        } else if (choice === "4") {
+
+            takeLoan(user);
+
+        } else if (choice === "5") {
+
+            invest(user);
+
+        } else if (choice === "6") {
+
+            showHistory(user);
+
+        } else {
+
+            alert("Invalid choice");
+            continue;
+        }
+    }
+}
 
 
 
