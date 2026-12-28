@@ -105,7 +105,7 @@ function signUp() {
         }
     }
 
-        password_confirme = prompt("Confirme votre password:");
+    password_confirme = prompt("Confirme votre password:");
     if (password_confirme !== password) {
         alert("Passwords do not match. U're blocked!");
         return;
@@ -115,7 +115,9 @@ function signUp() {
         name: name,
         email: email,
         age: age,
-        password: password
+        password: password,
+        balance: balance,
+        history: []
     };
     dataBase.push(user);
 
