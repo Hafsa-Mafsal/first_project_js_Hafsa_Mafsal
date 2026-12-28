@@ -34,35 +34,33 @@ function signUp() {
 
         if (name.replaceAll(" ", "").length < 5) {
             alert("Name must contain at least 5 characters");
+            continue;
 
         } else if (!/^[a-zA-Z ]+$/.test(name)) {
             alert("Name must contain only letters");
+            continue;
 
         } else {
             name = name.toLowerCase();
 
             name = name.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-            return name;
 
-        } break;
+            break;
+        }
     }
 
     while (true) {
         age = prompt("Enter your age:");
 
-        if (age === "exit" || age === null) {
-            return;
-        }
-
         if (/\s/.test(age)) {
             alert("Age must not contain spaces");
-
+            continue;
         } else if (age.length === 0 || age.length >= 3) {
             alert("Invalid age");
-
+            continue;
         } else if (!/^[0-9]+$/.test(age)) {
             alert("Age must contain only digits");
-
+            continue;
         } else {
             age = Number(age);
         } break;
@@ -74,18 +72,18 @@ function signUp() {
 
         if (/\s/.test(email)) {
             alert("Email must not contain spaces");
-
+            continue;
         } else if (email.length < 10) {
             alert("Email must contain at least 10 characters");
-
+            continue;
         } else if (email.split("@").length !== 2) {
             alert("Email must contain exactly one @");
-
+            continue;
         } else if (dataBase.some(user => user.email === email)) {
             alert("Email already exists");
-
+            continue;
         } else {
-            break;  
+            break;
         }
     }
 
@@ -96,7 +94,7 @@ function signUp() {
         age: age,
         password: password
     };
-        dataBase.push(user);
+    dataBase.push(user);
 
     alert("Account created successfully!");
 
