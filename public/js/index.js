@@ -26,7 +26,7 @@ while (true) {
 
 function signUp() {
     let dataBase = [];
-    let name, email, age, password, password_confirmed;
+    let name, email, age, password, password_confirme;
     while (true) {
         name = prompt("Entre votre nom et prenom:");
 
