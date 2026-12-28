@@ -145,6 +145,21 @@ function login() {
 
         break;}
 
+    while (true) {
+        password = prompt("Enter your password:");
+
+        if (password === "exit" || password === null) {
+            return;
+        }
+
+        if (password !== currentUser.password) {
+            alert("Incorrect password");
+            continue;
+        }
+
+        break;
+    }
+
 }
 
 
