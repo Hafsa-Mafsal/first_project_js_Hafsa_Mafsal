@@ -160,6 +160,9 @@ function login() {
         break;
     }
 
+    alert("Welcome " + currentUser.name);
+
+    bankServices(currentUser);
 }
 
 
