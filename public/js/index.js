@@ -10,7 +10,7 @@ while (true) {
         signUp();
 
     } else if (choice === "2") {
-        console.log("Login");
+        login();
 
     } else if (choice === "3") {
         console.log("Change password");
@@ -127,6 +127,25 @@ function signUp() {
 }
 
 
+
+function login() {
+    let email, password, currentUser;
+
+    while (true) {
+        email = prompt("Enter your email:");
+
+        email = email.trim().toLowerCase();
+
+        currentUser = users.find(user => user.email === email);
+
+        if (currentUser === undefined) {
+            alert("Email not found");
+            continue;
+        }
+
+        break;}
+
+}
 
 
 
