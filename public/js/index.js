@@ -7,7 +7,7 @@ while (true) {
     );
 
     if (choice === "1") {
-        console.log("Sign up");
+        signUp();
 
     } else if (choice === "2") {
         console.log("Login");
@@ -22,11 +22,13 @@ while (true) {
         console.log("Invalid choice");
     }
 }
-let dataBase = [];
 
-function checkName() {
+
+function signUp() {
+    let dataBase = [];
+    let name, email, age, password, password_confirmed;
     while (true) {
-        let name = prompt("Enter votre nom et prenom:");
+        name = prompt("Entre votre nom et prenom:");
 
         name = name.trim();
 
@@ -39,8 +41,37 @@ function checkName() {
         } else {
             name = name.toLowerCase();
 
-            name = name.split(" ").map(word =>word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+            name = name.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
             return name;
-        }}}
+
+        } break;
+    }
+
+    while (true) {
+        age = prompt("Enter your age:");
+
+        if (age === "exit" || age === null) {
+            return;
+        }
+
+        if (/\s/.test(age)) {
+            alert("Age must not contain spaces");
+
+        } else if (age.length === 0 || age.length >= 3) {
+            alert("Invalid age");
+
+        } else if (!/^[0-9]+$/.test(age)) {
+            alert("Age must contain only digits");
+
+
+    }
+
+}
+
+
+
+
+
+
 
 
