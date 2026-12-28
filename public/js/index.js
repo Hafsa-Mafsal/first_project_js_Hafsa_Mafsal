@@ -50,7 +50,7 @@ function signUp() {
     }
 
     while (true) {
-        age = prompt("Enter your age:");
+        age = prompt("Entre votre age:");
 
         if (/\s/.test(age)) {
             alert("Age must not contain spaces");
@@ -86,14 +86,9 @@ function signUp() {
             break;
         }
     }
-    
+
     while (true) {
-        password = prompt("Enter your password:");
-
-        if (password === "exit" || password === null) {
-            return;
-        }
-
+        password = prompt("Entre votre password:");
         password = password.trim();
 
         if (/\s/.test(password)) {
@@ -110,6 +105,11 @@ function signUp() {
         }
     }
 
+        password_confirme = prompt("Confirme votre password:");
+    if (password_confirme !== password) {
+        alert("Passwords do not match. U're blocked!");
+        return;
+    }
 
     let user = {
         name: name,
