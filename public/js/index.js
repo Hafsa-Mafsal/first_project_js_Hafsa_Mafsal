@@ -63,7 +63,9 @@ function signUp() {
         } else if (!/^[0-9]+$/.test(age)) {
             alert("Age must contain only digits");
 
-
+        } else {
+            age = Number(age);
+        } break;
     }
 
 }
