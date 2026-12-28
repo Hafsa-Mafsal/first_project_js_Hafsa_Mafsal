@@ -265,7 +265,7 @@ function bankServices(user) {
 
         if (choice === "1") {
 
-            alert("Logout successful");
+            alert("Logout !");
             return;
 
         } else if (choice === "2") {
@@ -278,15 +278,15 @@ function bankServices(user) {
 
         } else if (choice === "4") {
 
-            takeLoan(user);
+            takeLoan();
 
         } else if (choice === "5") {
 
-            invest(user);
+            invest();
 
         } else if (choice === "6") {
 
-            showHistory(user);
+            history(user);
 
         } else {
 
@@ -338,8 +338,5 @@ function withdraw(user) {
         break;
     }
 }
-
-
-
 
 
