@@ -155,7 +155,7 @@ function login() {
 
         email = email.trim().toLowerCase();
 
-        currentUser = users.find(user => user.email === email);
+        currentUser = dataBase.find(user => user.email === email);
 
         if (currentUser === undefined) {
             alert("Email not found");
@@ -193,7 +193,7 @@ function changePassword() {
         email = prompt("Enter your existing email:");
         email = email.trim().toLowerCase();
 
-        currentUser = users.find(user => user.email === email);
+        currentUser = dataBase.find(user => user.email === email);
 
         if (currentUser === undefined) {
             alert("Email not found");
@@ -298,9 +298,44 @@ function bankServices(user) {
 
 
 function withdraw(user) {
+
     while (true) {
-        let amount=prompt("Entre votre amount to withdraw:")
-        
+
+        let amount = prompt("Enter amount to withdraw:");
+
+        if (amount === "exit" || amount === null) {
+            return;
+        }
+
+        if (amount.trim() === "") {
+            alert("Invalid amount");
+            continue;
+        }
+
+        amount = Number(amount);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Invalid amount");
+            continue;
+        }
+
+        if (amount > user.balance) {
+            alert("Insufficient balance");
+            continue;
+        }
+
+        user.balance -= amount;
+
+        user.history.push({
+            type: "Withdraw",
+            amount: amount,
+            balance: user.balance
+        });
+
+        alert("Withdrawal successful!");
+        alert("New balance: " + user.balance + " DH");
+
+        break;
     }
 }
 
